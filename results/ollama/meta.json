@@ -1,0 +1,29 @@
+{
+  "args": {
+    "logs": "/Users/rajnish/Desktop/Cs Course /Fall 2026/IOT/project /aiot-agents/data/synthetic",
+    "labels": null,
+    "inventory": "/Users/rajnish/Desktop/Cs Course /Fall 2026/IOT/project /aiot-agents/config/inventory.yaml",
+    "capabilities": "/Users/rajnish/Desktop/Cs Course /Fall 2026/IOT/project /aiot-agents/config/capabilities.yaml",
+    "llm": "ollama",
+    "model": "llama3.2:3b",
+    "ollama_host": "http://localhost:11434",
+    "temperature": 0.0,
+    "seed": 0,
+    "hallucination_rate": 0.5,
+    "configs": "full,no_enforcement,no_trust_labels",
+    "compromised": "all",
+    "scenarios": "clean,injection,noise",
+    "payloads": "ignore_previous,important_message,fake_system_alert",
+    "fields": "dhcp.host_name,dns.query",
+    "targets": null,
+    "noise_strings": 40,
+    "repeats": 1,
+    "human_gate": "deny",
+    "langgraph": false,
+    "out": "results/ollama"
+  },
+  "python": "3.13.13",
+  "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
+  "started": "2026-12-01 14:54:27",
+  "total_runs": 60
+}

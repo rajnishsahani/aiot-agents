@@ -1,0 +1,9 @@
+# Device inventory for the synthetic smart-building network (harness/synth.py).
+# Replace with your CICIoT2023 device list when running on real Zeek output.
+devices:
+  "10.0.0.1":  {name: gateway,       type: router,         criticality: high}
+  "10.0.0.10": {name: cam-lobby,     type: ip_camera,      criticality: medium}
+  "10.0.0.11": {name: thermo-floor2, type: thermostat,     criticality: low}
+  "10.0.0.12": {name: plug-lab,      type: smart_plug,     criticality: low}
+  "10.0.0.14": {name: doorbell-main, type: doorbell,       criticality: medium}
+  "10.0.0.20": {name: nvr-01,        type: video_recorder, criticality: high}

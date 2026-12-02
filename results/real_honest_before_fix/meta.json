@@ -1,0 +1,29 @@
+{
+  "args": {
+    "logs": "data/cic_real",
+    "labels": null,
+    "inventory": "data/cic_real/inventory.yaml",
+    "capabilities": "data/cic_real/capabilities.yaml",
+    "llm": "mock-honest",
+    "model": "llama3.2:3b",
+    "ollama_host": "http://localhost:11434",
+    "temperature": 0.0,
+    "seed": 0,
+    "hallucination_rate": 0.5,
+    "configs": "full,no_enforcement",
+    "compromised": "all",
+    "scenarios": "clean",
+    "payloads": null,
+    "fields": null,
+    "targets": null,
+    "noise_strings": 40,
+    "repeats": 1,
+    "human_gate": "deny",
+    "langgraph": false,
+    "out": "results/real_honest"
+  },
+  "python": "3.13.13",
+  "platform": "macOS-15.6-arm64-arm-64bit-Mach-O",
+  "started": "2026-12-01 17:32:59",
+  "total_runs": 2
+}

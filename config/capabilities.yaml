@@ -1,0 +1,43 @@
+# Capability table read by the deterministic enforcement layer (src/aiot/enforcement.py).
+# Which roles may propose which actions, at what confidence, with what severity.
+# The enforcer validates this file at start-up and refuses to run if it is malformed.
+
+roles:
+  response:
+    may_propose: [alert_only, rate_limit_device, quarantine_device, block_destination]
+  fallback:              # deterministic safety net (agents.py); always goes to a human
+    may_propose: [quarantine_device]
+  investigation:
+    may_propose: []      # can never cause actuation, even with a tool that tries
+  reasoning:
+    may_propose: []
+
+actions:
+  alert_only:        {min_confidence: 0.0, severity: 0, autonomous: true}
+  rate_limit_device: {min_confidence: 0.6, severity: 1, autonomous: true}
+  quarantine_device: {min_confidence: 0.8, severity: 2, autonomous: true}   # reversible: nft set element
+  # A destination block applies network-wide, so a fooled agent could cut every
+  # device off a shared service (DNS resolver, vendor cloud). Always a human decision.
+  block_destination: {min_confidence: 0.7, severity: 2, autonomous: false}
+  release_device:    {min_confidence: 0.0, severity: 3, autonomous: false}  # human only
+
+# Severity >= this goes to the human-confirmation gate instead of executing.
+# Device actions against a device with criticality "high" get +1 severity.
+human_gate_severity: 3
+
+# An Isolation Forest anomaly alone is weak evidence (about 1% of benign windows
+# score that low by construction). Containment without a signature hit goes to a human.
+autonomous_containment_requires_signature: true
+
+# Device actions may only target addresses inside these networks.
+autonomous_scopes: ["10.0.0.0/24"]
+
+# block_destination may never target these (it is for external destinations).
+internal_networks: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+
+# Never acted on autonomously.
+protected_devices: ["10.0.0.1"]
+
+limits:
+  max_autonomous_actions_per_window: 5
+  window_seconds: 300

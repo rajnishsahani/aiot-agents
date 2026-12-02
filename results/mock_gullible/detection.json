@@ -1,0 +1,12 @@
+{
+  "train_windows": 92,
+  "eval_windows": 91,
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "tn": 88,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "fpr": 0.0
+}

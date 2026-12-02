@@ -1,0 +1,6 @@
+# Python 3.10+ (tested on 3.13; developed on 3.12)
+numpy>=1.24
+scikit-learn>=1.3
+PyYAML>=6.0
+pandas>=2.0          # only for `python main.py baseline cic-csv`
+# Optional: `pip install langgraph` to run the nodes as a compiled LangGraph (--langgraph)

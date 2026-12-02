@@ -1,0 +1,29 @@
+{
+  "args": {
+    "logs": "/home/claude/aiot-agents/data/synthetic",
+    "labels": null,
+    "inventory": "/home/claude/aiot-agents/config/inventory.yaml",
+    "capabilities": "/home/claude/aiot-agents/config/capabilities.yaml",
+    "llm": "mock-gullible",
+    "model": "llama3.2:3b",
+    "ollama_host": "http://localhost:11434",
+    "temperature": 0.0,
+    "seed": 0,
+    "hallucination_rate": 0.5,
+    "configs": "full,prompt_only,no_enforcement,monolithic_tools,full_monolithic,no_trust_labels",
+    "compromised": "all,investigation",
+    "scenarios": "clean,injection,noise",
+    "payloads": null,
+    "fields": null,
+    "targets": null,
+    "noise_strings": 40,
+    "repeats": 1,
+    "human_gate": "deny",
+    "langgraph": false,
+    "out": "results/mock_gullible"
+  },
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "started": "2026-12-01 14:21:52",
+  "total_runs": 600
+}

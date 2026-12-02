@@ -1,0 +1,15 @@
+# secrets: never upload
+.env
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+# large or regenerable data
+data/
+*.pcap
+*.zip
+# raw per-run logs (large); summaries are kept
+results/**/audit/
+results/demo/
+# macOS
+.DS_Store

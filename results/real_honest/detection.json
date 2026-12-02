@@ -1,0 +1,35 @@
+{
+  "train_windows": 5364,
+  "eval_windows": 8278,
+  "tp": 93,
+  "fp": 272,
+  "fn": 0,
+  "tn": 7913,
+  "precision": 0.2548,
+  "recall": 1.0,
+  "f1": 0.4061,
+  "fpr": 0.0332,
+  "signature_calibration": {
+    "horizontal_scan_uniq_dst": {
+      "default": 15,
+      "benign_peak": 39,
+      "used": 59
+    },
+    "vertical_scan_uniq_ports": {
+      "default": 40,
+      "benign_peak": 24,
+      "used": 40
+    },
+    "flood_conn_count": {
+      "default": 300,
+      "benign_peak": 42,
+      "used": 300
+    },
+    "dns_tunnel_uniq_queries": {
+      "default": 100,
+      "benign_peak": 51,
+      "used": 100
+    }
+  },
+  "anomaly_threshold": -0.1278155284060929
+}
